@@ -110,7 +110,7 @@ namespace SMBLibrary.Server
             m_listening = false;
             if (m_sendSMBKeepAliveThread != null)
             {
-                m_sendSMBKeepAliveThread.Abort();
+                m_sendSMBKeepAliveThread = null;
             }
             SocketUtils.ReleaseSocket(m_listenerSocket);
             m_connectionManager.ReleaseAllConnections();

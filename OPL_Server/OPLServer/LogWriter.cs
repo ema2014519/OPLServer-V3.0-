@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -13,6 +13,7 @@ namespace OPLServer
         private string m_logsDirectoryPath;
         private object m_syncLock = new object();
         private FileStream m_logFile;
+        private StreamWriter m_writer;
         private DateTime? m_logFileDate;
 
         public LogWriter()
@@ -32,8 +33,7 @@ namespace OPLServer
         {
             if (m_logFileDate.HasValue && m_logFileDate.Value != DateTime.Today && m_logFile != null)
             {
-                m_logFile.Close();
-                m_logFile = null;
+                CloseCurrentStreams();
                 m_logFileDate = null;
             }
 
@@ -48,22 +48,35 @@ namespace OPLServer
                         Directory.CreateDirectory(m_logsDirectoryPath);
                     }
                     m_logFile = new FileStream(logFilePath, FileMode.Append, FileAccess.Write, FileShare.Read, 0x1000, FileOptions.WriteThrough);
+                    m_writer = new StreamWriter(m_logFile);
                 }
                 catch
                 {
+                    CloseCurrentStreams();
                 }
+            }
+        }
+
+        private void CloseCurrentStreams()
+        {
+            if (m_writer != null)
+            {
+                m_writer.Close();
+                m_writer = null;
+            }
+            if (m_logFile != null)
+            {
+                m_logFile.Close();
+                m_logFile = null;
             }
         }
 
         public void CloseLogFile()
         {
-            if (m_logFile != null)
+            lock (m_syncLock)
             {
-                lock (m_syncLock)
-                {
-                    m_logFile.Close();
-                    m_logFile = null;
-                }
+                CloseCurrentStreams();
+                m_logFileDate = null;
             }
         }
 
@@ -77,11 +90,10 @@ namespace OPLServer
             lock (m_syncLock)
             {
                 OpenLogFile();
-                if (m_logFile != null)
+                if (m_writer != null)
                 {
-                    StreamWriter writer = new StreamWriter(m_logFile);
-                    writer.WriteLine(value);
-                    writer.Flush();
+                    m_writer.WriteLine(value);
+                    m_writer.Flush();
                 }
             }
         }
@@ -97,12 +109,11 @@ namespace OPLServer
 
         public static string GetAssemblyDirectory()
         {
-            Assembly assembly = Assembly.GetEntryAssembly();
-            if (assembly == null)
+            string assemblyDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            if (string.IsNullOrEmpty(assemblyDirectory))
             {
-                assembly = Assembly.GetExecutingAssembly();
+                assemblyDirectory = Directory.GetCurrentDirectory();
             }
-            string assemblyDirectory = Path.GetDirectoryName(assembly.Location);
             if (!assemblyDirectory.EndsWith(@"\"))
             {
                 assemblyDirectory += @"\";
