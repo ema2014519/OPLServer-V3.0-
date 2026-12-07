@@ -1,4 +1,4 @@
-# OPL-Server (PS2 Slim Edition - .NET 8)
+# OPL-Server — PS2 Slim Edition v2.1 (.NET 8)
 
 Fork / edición mejorada de **OPL-Server**, un servidor SAMBA (SMBv1) dedicado y ligero para **Open PS2 Loader (OPL)**.
 

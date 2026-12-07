@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 // La información general sobre un ensamblado se controla mediante el siguiente 
 // conjunto de atributos. Cambie estos atributos para modificar la información
 // asociada con un ensamblado.
-[assembly: AssemblyTitle("OPL Server")]
-[assembly: AssemblyDescription("OPL Server by MaRioLo")]
+[assembly: AssemblyTitle("OPL Server - PS2 Slim Edition")]
+[assembly: AssemblyDescription("OPL Server PS2 Slim Edition (.NET 8) by Firewar (based on MaRioLo's OPL Server)")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("OPL Server")]
-[assembly: AssemblyCopyright("Copyright ©  2020")]
+[assembly: AssemblyCompany("Firewar")]
+[assembly: AssemblyProduct("OPL Server PS2 Slim Edition")]
+[assembly: AssemblyCopyright("Original © 2020 MaRioLo | PS2 Slim Edition © 2026 Firewar")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -32,5 +32,5 @@ using System.Runtime.InteropServices;
 // Puede especificar todos los valores o establecer como predeterminados los números de compilación y de revisión 
 // mediante el carácter '*', como se muestra a continuación:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.0")]
-[assembly: AssemblyFileVersion("1.0")]
+[assembly: AssemblyVersion("2.1.0.0")]
+[assembly: AssemblyFileVersion("2.1.0.0")]

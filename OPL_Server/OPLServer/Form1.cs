@@ -276,7 +276,7 @@ namespace OPLServer
             lblPs2Brand.Font = new Font("Segoe UI", 11.5f, FontStyle.Bold);
             lblPs2Brand.ForeColor = Ps2SlimColors.Ps2Cyan;
             lblPs2Brand.BackColor = Color.Transparent;
-            lblPs2Brand.Text = "PS2 SLIM  |  OPL SERVER";
+            lblPs2Brand.Text = "PS2 SLIM  |  OPL SERVER  v2.1";
             AttachDragHandlers(lblPs2Brand);
 
             lblShareBanner = new Label();
@@ -354,6 +354,9 @@ namespace OPLServer
             pnlContentHost.Controls.Add(pnlTabAbout);
 
             toolStrip1.Visible = false;
+            this.Text = "OPL Server PS2 Slim v2.1";
+            notifyIcon1.Text = "OPL Server PS2 Slim v2.1";
+            notifyIcon1.BalloonTipTitle = "OPL Server PS2 Slim v2.1";
             statusStrip1.BackColor = Ps2SlimColors.ChassisMatte;
             statusStrip1.ForeColor = Ps2SlimColors.TextMuted;
             statusStrip1.SizingGrip = true;
@@ -692,7 +695,7 @@ namespace OPLServer
             card.BackColor = Ps2SlimColors.CardBg;
 
             Label h1 = new Label();
-            h1.Text = "OPL Server  —  PS2 Slim Edition (.NET 8)";
+            h1.Text = "OPL Server  —  PS2 Slim Edition v2.1 (.NET 8)";
             h1.Font = new Font("Segoe UI", 12.5f, FontStyle.Bold);
             h1.ForeColor = Ps2SlimColors.Ps2Cyan;
             h1.Location = new Point(20, 18);
